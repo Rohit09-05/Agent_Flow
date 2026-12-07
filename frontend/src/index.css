@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+  body {
+    @apply bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100;
+  }
+  /* Markdown prose styles */
+  .prose a {
+    @apply text-blue-600 dark:text-blue-400 underline;
+  }
+  .prose code {
+    @apply bg-gray-100 dark:bg-gray-800 rounded px-1 py-0.5 text-xs;
+  }
+  .prose pre {
+    @apply bg-gray-100 dark:bg-gray-800 rounded p-3 overflow-x-auto text-xs;
+  }
+}

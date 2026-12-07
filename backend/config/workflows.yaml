@@ -1,0 +1,159 @@
+# Workflow definitions.
+# Adding a workflow requires only a new entry here — no orchestrator code changes.
+# Fields:
+#   id, name, description
+#   input_fields: list of {name, label, type, required, placeholder, accept, options}
+#   agents_used: roles that may be instantiated for this workflow
+#   plan_template: hint given to the Planner (not enforced — just guidance)
+#   validator_rules: extra rules injected into the Validator prompt
+#   final_output_sections: section names the Writer must produce
+
+workflows:
+  - id: job_application
+    name: Job Application Assistant
+    description: >
+      Analyses a job posting against your resume, computes a match score,
+      drafts a tailored resume summary, and writes a cover letter grounded
+      entirely in your experience.
+    agents_used:
+      - planner
+      - executor
+      - validator
+      - writer
+    input_fields:
+      - name: job_url
+        label: Job Posting URL
+        type: url
+        required: false
+        placeholder: "https://jobs.example.com/data-analyst"
+      - name: job_text
+        label: Paste Job Description
+        type: textarea
+        required: false
+        placeholder: "Paste the full job description here if you don't have a URL…"
+      - name: resume
+        label: Upload Resume (PDF or TXT)
+        type: file
+        required: true
+        accept: ".pdf,.txt"
+      - name: instructions
+        label: Additional Instructions (optional)
+        type: textarea
+        required: false
+        placeholder: "e.g. Emphasise my Python experience, keep cover letter under 300 words"
+    plan_template: |
+      1. Fetch and clean the job posting text.
+      2. Extract required skills and responsibilities from the posting.
+      3. Compare resume against requirements and compute a match score.
+      4. Identify the 3 strongest resume points for this role.
+      5. Draft a tailored 3-sentence resume summary.
+      6. Draft a cover letter using only facts present in the resume.
+    validator_rules:
+      - "The cover letter must not claim any skill, employer, or achievement not present in the resume."
+      - "The match score must be a number between 0 and 100."
+      - "The resume summary must be 2-4 sentences."
+    final_output_sections:
+      - match_analysis
+      - resume_summary
+      - cover_letter
+
+  - id: research_report
+    name: Research Report
+    description: >
+      Takes a topic or question and produces a cited research report where
+      every factual claim links to a source URL.
+    agents_used:
+      - planner
+      - researcher
+      - validator
+      - writer
+    input_fields:
+      - name: topic
+        label: Research Topic or Question
+        type: textarea
+        required: true
+        placeholder: "e.g. What are the latest advances in solid-state batteries?"
+      - name: depth
+        label: Report Depth
+        type: select
+        required: false
+        options:
+          - brief
+          - standard
+          - deep
+      - name: instructions
+        label: Additional Instructions (optional)
+        type: textarea
+        required: false
+        placeholder: "e.g. Focus on peer-reviewed sources, include a summary table"
+    plan_template: |
+      1. Clarify the research question and identify key sub-topics.
+      2. Search for and collect sources on sub-topic 1.
+      3. Search for and collect sources on sub-topic 2.
+      4. Search for and collect sources on sub-topic 3.
+      5. Synthesise findings into a structured outline with citations.
+      6. Identify gaps, counter-arguments, and areas of uncertainty.
+    validator_rules:
+      - "Every factual claim must cite at least one source URL."
+      - "The report must cover at least 3 distinct sub-topics."
+      - "No claim may contradict the fetched source content."
+    final_output_sections:
+      - executive_summary
+      - main_findings
+      - sources
+
+  - id: interview_prep
+    name: Interview Preparation
+    description: >
+      Given a job posting and your resume, generates likely interview questions,
+      model answers drawn from your experience, and a skills gap list.
+    agents_used:
+      - planner
+      - executor
+      - validator
+      - writer
+    input_fields:
+      - name: job_url
+        label: Job Posting URL
+        type: url
+        required: false
+        placeholder: "https://jobs.example.com/software-engineer"
+      - name: job_text
+        label: Paste Job Description
+        type: textarea
+        required: false
+        placeholder: "Paste the full job description here…"
+      - name: resume
+        label: Upload Resume (PDF or TXT)
+        type: file
+        required: true
+        accept: ".pdf,.txt"
+      - name: interview_type
+        label: Interview Type
+        type: select
+        required: false
+        options:
+          - general
+          - technical
+          - behavioural
+          - case
+      - name: instructions
+        label: Additional Instructions (optional)
+        type: textarea
+        required: false
+        placeholder: "e.g. Focus on leadership questions, include STAR-format answers"
+    plan_template: |
+      1. Fetch and parse the job posting.
+      2. Identify core technical and behavioural competencies required.
+      3. Generate 10 likely interview questions (mix of technical and behavioural).
+      4. Draft model answers for each question using only resume facts.
+      5. Identify skill gaps between the resume and job requirements.
+      6. Suggest preparation tips and resources for the identified gaps.
+    validator_rules:
+      - "Every model answer must reference specific experience from the resume."
+      - "The gap list must only list skills mentioned in the job posting but absent in the resume."
+      - "At least 5 questions must be generated."
+    final_output_sections:
+      - interview_questions
+      - model_answers
+      - skill_gaps

@@ -1,0 +1,8 @@
+{
+  "workflow_id": "job_application",
+  "inputs": {
+    "job_url": "https://example.com/jobs/ml-engineer",
+    "job_text": "Machine Learning Engineer — Fintech Startup\n\nJoin our ML team to build real-time fraud detection models.\n\nRequirements:\n- 4+ years experience in ML engineering\n- Strong Python skills with TensorFlow or PyTorch\n- Experience deploying models to production (Docker, Kubernetes)\n- Proficiency with feature engineering and model monitoring\n- Experience with Kafka or similar streaming platforms\n\nNice to have:\n- Experience with LLMs or NLP\n- Contributions to open-source ML projects",
+    "resume_text": "Alex Johnson\nalex@example.com\n\nEXPERIENCE\nML Engineer, BankSafe Ltd (2020–present)\n- Developed fraud detection models using scikit-learn and TensorFlow, achieving 95% precision\n- Deployed models as REST APIs using FastAPI and Docker on AWS ECS\n- Built real-time feature pipelines with Apache Kafka\n\nData Scientist, Analytics Co (2018–2020)\n- Built NLP classifiers for customer support ticket routing\n- Performed exploratory data analysis and feature engineering\n\nEDUCATION\nM.Sc. Computer Science (ML specialisation), Tech University, 2018\n\nSKILLS\nPython, TensorFlow, PyTorch, scikit-learn, Docker, Kubernetes, Kafka, SQL, FastAPI"
+  }
+}

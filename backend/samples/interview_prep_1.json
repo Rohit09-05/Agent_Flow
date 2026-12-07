@@ -1,0 +1,8 @@
+{
+  "workflow_id": "interview_prep",
+  "inputs": {
+    "job_text": "Senior Software Engineer — Platform Team\n\nWe build the infrastructure that powers our product at scale.\n\nRequirements:\n- 5+ years software engineering experience\n- Strong in distributed systems, microservices, and API design\n- Proficient in Go or Python\n- Experience with Kubernetes, Terraform, and CI/CD pipelines\n- Strong problem-solving and communication skills",
+    "resume_text": "Sam Lee\nsam@example.com\n\nEXPERIENCE\nSoftware Engineer, CloudBase (2019–present)\n- Designed and built microservices in Go serving 10M+ requests/day\n- Led migration from monolith to Kubernetes-based microservices architecture\n- Implemented CI/CD pipelines using GitHub Actions and ArgoCD\n\nBackend Engineer, StartupXYZ (2017–2019)\n- Built REST APIs in Python/Django for a B2B SaaS product\n- Improved database query performance by 70% through indexing and query optimisation\n\nEDUCATION\nB.Sc. Computer Science, University of Technology, 2017\n\nSKILLS\nGo, Python, Kubernetes, Docker, Terraform, PostgreSQL, Redis, gRPC",
+    "interview_type": "technical"
+  }
+}

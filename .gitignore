@@ -1,0 +1,40 @@
+# Secrets — never commit these
+backend/.env
+.env
+.env.local
+.env*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# DB
+backend/agentflow.db
+backend/*.db
+backend/*.db-shm
+backend/*.db-wal
+
+# Neon
+.neon/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp

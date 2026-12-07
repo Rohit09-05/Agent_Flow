@@ -1,0 +1,7 @@
+{
+  "workflow_id": "job_application",
+  "inputs": {
+    "job_text": "Data Analyst — Acme Corp\n\nWe are looking for a Data Analyst to join our growing team.\n\nRequirements:\n- 3+ years experience with SQL, Python, and data visualization\n- Proficiency with pandas, numpy, and matplotlib or Tableau\n- Experience with AWS or GCP cloud data platforms\n- Strong communication skills and ability to present findings to stakeholders\n- Bachelor's degree in Statistics, Computer Science, or related field\n\nNice to have:\n- Experience with dbt, Airflow, or similar data pipeline tools\n- Familiarity with machine learning concepts\n\nResponsibilities:\n- Build and maintain dashboards and reports\n- Perform ad-hoc analysis to support business decisions\n- Collaborate with engineering to improve data pipelines",
+    "resume_text": "Jane Smith\njane@example.com | linkedin.com/in/janesmith\n\nEXPERIENCE\nSenior Data Analyst, TechStart Inc (2021–present)\n- Built automated reporting dashboards using Python and Tableau, reducing manual reporting time by 40%\n- Wrote complex SQL queries to support 20+ weekly business reports\n- Migrated legacy ETL pipelines to AWS Glue, cutting runtime by 60%\n\nData Analyst, DataCo (2019–2021)\n- Performed A/B test analysis and statistical modelling using Python (pandas, scipy)\n- Collaborated with product team to define KPIs and implement tracking\n\nEDUCATION\nB.Sc. Statistics, State University, 2019\n\nSKILLS\nPython, SQL, pandas, numpy, Tableau, AWS, Git, Jupyter"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "workflow_id": "research_report",
+  "inputs": {
+    "topic": "What are the latest advances in solid-state batteries, and when are they expected to reach commercial scale?",
+    "depth": "standard"
+  }
+}

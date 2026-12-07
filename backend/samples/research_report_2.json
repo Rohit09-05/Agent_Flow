@@ -1,0 +1,8 @@
+{
+  "workflow_id": "research_report",
+  "inputs": {
+    "topic": "How do large language models handle multi-step reasoning, and what are the main failure modes?",
+    "depth": "deep",
+    "instructions": "Focus on peer-reviewed papers from 2023 onwards. Include a summary table of benchmark results."
+  }
+}
